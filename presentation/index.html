@@ -219,6 +219,22 @@
         grid-template-columns: repeat(3, 1fr);
       }
 
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .chips span {
+        font: 600 13.5px/1 "Rubik", sans-serif;
+        padding: 8px 13px;
+        border-radius: 999px;
+        background: rgba(23, 32, 58, 0.05);
+        border: 1px solid rgba(23, 32, 58, 0.12);
+        color: var(--ink-soft);
+      }
+
       .card {
         background: var(--white);
         border: 1px solid rgba(23, 32, 58, 0.1);
@@ -577,14 +593,49 @@
         z-index: 2;
       }
 
+      .phone {
+        height: 100%;
+      }
+
       .phone img {
         display: block;
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
       }
 
       .phone--down {
         margin-top: 26px;
+        height: calc(100% - 26px);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .stats > div {
+        display: grid;
+        gap: 5px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: var(--white);
+        border: 1px solid rgba(23, 32, 58, 0.1);
+        box-shadow: 0 8px 20px rgba(23, 32, 58, 0.06);
+      }
+
+      .stats b {
+        font: 900 40px/1 "Nunito", sans-serif;
+        letter-spacing: -0.03em;
+        color: var(--pink);
+      }
+
+      .stats span {
+        font-size: 14px;
+        color: var(--ink-muted);
       }
 
       .caption {
@@ -676,6 +727,79 @@
         font-family: "Nunito", sans-serif;
         font-size: 19px;
         margin-bottom: 7px;
+      }
+
+      .publish {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        margin-top: 22px;
+        padding: 20px 24px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-left: 5px solid var(--yellow);
+        border-radius: 18px;
+      }
+
+      .publish__body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .final .publish__label {
+        font: 600 13px/1 "Rubik", sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 10px;
+      }
+
+      .final .publish__urls {
+        font-family: "Nunito", sans-serif;
+        font-weight: 900;
+        font-size: 38px;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: #fff;
+        margin-bottom: 10px;
+      }
+
+      .final .publish__urls span {
+        color: var(--yellow);
+        margin: 0 8px;
+      }
+
+      .final .publish__sub {
+        font-size: 16px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.72);
+        max-width: 68ch;
+      }
+
+      .final .publish__sub b {
+        color: #fff;
+      }
+
+      .qr-card {
+        flex: 0 0 auto;
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        padding: 12px 12px 10px;
+        background: #fff;
+        border-radius: 14px;
+      }
+
+      .qr-card img {
+        display: block;
+        width: 148px;
+        height: 148px;
+      }
+
+      .qr-card span {
+        font: 600 12px/1 "Rubik", sans-serif;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
       }
 
       /* ---------- видео ---------- */
@@ -875,37 +999,39 @@
           <div class="two-col">
             <div>
               <p class="lead">
-                Логика организации шоу была в переписках: ВКонтакте, Telegram, WhatsApp,
-                телефон. Кто-то уже ответил, кто-то ждёт, кто-то оплатил — всё в разных
-                местах, без единой картины.
+                Заявки жили в переписках: ВКонтакте, Telegram, WhatsApp, телефон.
+                Без единого списка и общих этапов.
               </p>
               <ul class="bullets" style="margin-top: 24px">
-                <li>нет единого списка обращений и этапов их обработки;</li>
-                <li>не видно, какие шоу уже проведены, а какие только согласуются;</li>
-                <li>цены и программы дублируются в сообщениях и расходятся;</li>
-                <li>нет публичной витрины: клиент не может выбрать программу сам.</li>
+                <li>не видно, что проведено, а что только согласуется;</li>
+                <li>цены и программы в сообщениях расходятся;</li>
+                <li>клиенту негде выбрать программу самому.</li>
               </ul>
+              <div class="card card--pink" style="margin-top: 30px; padding: 18px 22px">
+                <p style="font-size: 16.5px">
+                  Сколько заявок потерялось за месяц — не мог ответить никто.
+                </p>
+              </div>
+              <p class="marker" style="margin-top: 24px">пять переписок вместо одной системы</p>
             </div>
             <div class="grid" style="gap: 14px">
               <div class="card card--pink">
                 <h3>Что нужно было</h3>
                 <p>
-                  Одна точка входа для клиента — сайт. Одно рабочее место для менеджера —
-                  мини-CRM. Данные не должны дублироваться.
+                  Одна точка входа для клиента — сайт. Одно место для менеджера — мини-CRM.
                 </p>
               </div>
               <div class="card card--cyan">
                 <h3>Ограничения</h3>
                 <p>
-                  Один менеджер, без выделенного сервера и без бюджета на внешние сервисы.
-                  Данные — персональные, значит минимум внешних обработчиков.
+                  Один менеджер, нет выделенного сервера и бюджета на внешние сервисы.
                 </p>
               </div>
               <div class="card card--yellow">
                 <h3>Роль практиканта</h3>
                 <p>
-                  Полный цикл: анализ требований, проектирование, разработка, интеграции,
-                  тесты, документация и подготовка к развёртыванию.
+                  Полный цикл: требования, проектирование, разработка, интеграции, тесты,
+                  документация, развёртывание.
                 </p>
               </div>
             </div>
@@ -947,19 +1073,17 @@
             <div class="card card--pink">
               <h3>Публичный контур</h3>
               <ul>
-                <li>главная страница, каталог и 17 карточек программ;</li>
-                <li>раздел отзывов с фильтрами и фотографиями;</li>
-                <li>трёхшаговая форма заявки;</li>
-                <li>юридические документы, 404, карта сайта и robots.txt.</li>
+                <li>главная, каталог и 17 карточек программ;</li>
+                <li>отзывы с фильтрами и фотографиями;</li>
+                <li>трёхшаговая форма заявки и документы.</li>
               </ul>
             </div>
             <div class="card card--cyan">
               <h3>Закрытый контур — мини-CRM</h3>
               <ul>
-                <li>доска по этапам и список заявок, фильтры и поиск;</li>
-                <li>карточка клиента: переписка, заметки, история;</li>
-                <li>календарь, отчёты, аналитика;</li>
-                <li>вход по паролю, данные — на сервере заказчика.</li>
+                <li>доска по этапам, список, фильтры и поиск;</li>
+                <li>переписка, заметки, история в карточке;</li>
+                <li>календарь, отчёты, аналитика.</li>
               </ul>
             </div>
           </div>
@@ -998,7 +1122,7 @@
               </tr>
               <tr>
                 <td><b>Стили</b></td>
-                <td>собственные глобальные CSS-файлы по назначению</td>
+                <td>собственные глобальные CSS-файлы</td>
               </tr>
               <tr>
                 <td><b>Данные</b></td>
@@ -1014,16 +1138,15 @@
               </tr>
               <tr>
                 <td><b>CI/CD</b></td>
-                <td>GitHub Actions: проверки на PR, сборка и деплой из master</td>
+                <td>GitHub Actions: проверки на PR, деплой из master</td>
               </tr>
             </table>
             <div>
               <div class="card card--yellow">
                 <h3>Осознанные ограничения</h3>
                 <p>
-                  В рантайме три зависимости — <code>next</code>, <code>react</code>,
-                  <code>react-dom</code>. Базы данных нет: один менеджер, один файл, простая
-                  резервная копия. Это решение, а не недоделка.
+                  Три зависимости в рантайме. Базы данных нет: один менеджер, один файл,
+                  простая копия.
                 </p>
               </div>
               <div class="chips">
@@ -1037,7 +1160,7 @@
                 <span class="chip">CalDAV / iCalendar</span>
                 <span class="chip">Wazzup API</span>
               </div>
-              <p class="marker" style="margin-top: 18px">контент — в типизированных модулях, а не в JSX</p>
+              <p class="marker" style="margin-top: 18px">контент — в модулях, а не в JSX</p>
             </div>
           </div>
         </section>
@@ -1055,7 +1178,7 @@
             <div class="arch-row arch-row--1">
               <div class="arch-box arch-box--ink">
                 <b>nginx · HTTPS</b>
-                Домены, редиректы, проксирование, методы CalDAV (PROPFIND / REPORT)
+                Домены, редиректы, проксирование, методы CalDAV
               </div>
             </div>
             <div class="arch-arrow">↓</div>
@@ -1073,13 +1196,12 @@
             <div class="arch-row arch-row--2">
               <div class="arch-box">
                 <b>Next.js 16 · Node.js</b>
-                Серверные компоненты, 17 статически собранных карточек, API: /api/booking,
-                /api/crm/*, /api/wazzup/incoming
+                Серверные компоненты, 17 статических карточек, API заявок и CRM
               </div>
               <div class="arch-row arch-row--2" style="gap: 12px">
                 <div class="arch-box">
                   <b>Контент в Git</b>
-                  Программы, цены, отзывы, медиа, юридические тексты
+                  Программы, цены, отзывы, медиа, документы
                 </div>
                 <div class="arch-box">
                   <b>Данные на диске</b>
@@ -1090,9 +1212,8 @@
             <div class="arch-row arch-row--1" style="margin-top: auto">
               <div class="arch-box" style="font-size: 14.5px">
                 <b>Почему так</b>
-                Контент меняется редко и должен версионироваться — ему место в репозитории.
-                Заявки меняются постоянно и содержат персональные данные — им место на
-                сервере заказчика, в томе Docker, который сохраняется при обновлении.
+                Контент меняется редко — ему место в Git. Заявки живут на сервере заказчика:
+                персональные данные и постоянные правки.
               </div>
             </div>
           </div>
@@ -1113,10 +1234,9 @@
             </div>
             <div>
               <ul class="bullets">
-                <li>первый экран с маскотом и понятным действием;</li>
-                <li>блок «О нас», карусель фотографий, основатели;</li>
-                <li>фильтруемая сетка программ прямо на главной;</li>
-                <li>безопасность, отзывы, контакты и мессенджеры;</li>
+                <li>первый экран с маскотом и действием;</li>
+                <li>«О нас», карусель фото, основатели;</li>
+                <li>сетка программ и отзывы прямо на главной;</li>
                 <li>анимации отключаются при <code>prefers-reduced-motion</code>.</li>
               </ul>
               <p class="marker" style="margin-top: 20px">всё содержимое — из модулей контента</p>
@@ -1145,13 +1265,13 @@
             <div class="card card--pink" style="padding: 15px 18px">
               <h3 style="font-size: 18px">Разделы</h3>
               <p style="font-size: 15px">
-                Шоу для классов, шоу-уроки и лабораторные, праздники, мастер-классы, взрослым.
+                Классы, шоу-уроки и лабораторные, праздники, мастер-классы, взрослым.
               </p>
             </div>
             <div class="card card--yellow" style="padding: 15px 18px">
               <h3 style="font-size: 18px">Карточки</h3>
               <p style="font-size: 15px">
-                Статически генерируются на сборке: возраст, длительность, группа, стоимость.
+                Генерируются на сборке: возраст, длительность, группа, стоимость.
               </p>
             </div>
             <div class="card card--cyan" style="padding: 15px 18px">
@@ -1178,11 +1298,10 @@
             </div>
             <div>
               <ul class="bullets">
-                <li>избранные отзывы и полная лента из темы ВКонтакте;</li>
+                <li>избранные отзывы и полная лента из ВКонтакте;</li>
                 <li>фильтр по тексту и постраничная загрузка;</li>
-                <li>фотографии открываются в лайтбоксе с удержанием фокуса;</li>
-                <li>данные берутся из снимка, а не с живого API при каждом заходе;</li>
-                <li>сбой синхронизации не ломает страницу — остаётся прошлая версия.</li>
+                <li>фото открываются в лайтбоксе с удержанием фокуса;</li>
+                <li>снимок данных вместо живого API: сбой не ломает страницу.</li>
               </ul>
             </div>
           </div>
@@ -1221,9 +1340,9 @@
                 </tr>
               </table>
               <ul class="bullets" style="margin-top: 18px">
-                <li>проверка полей дважды: на клиенте и повторно на сервере;</li>
-                <li>ловушка для ботов и лимит частоты по адресу;</li>
-                <li>сначала сохранение в CRM, потом уведомления в фоне;</li>
+                <li>проверка полей на клиенте и на сервере;</li>
+                <li>ловушка для ботов и лимит частоты;</li>
+                <li>сначала заявка в CRM, потом уведомления;</li>
                 <li>если API недоступен — готовый текст во ВКонтакте.</li>
               </ul>
             </div>
@@ -1246,15 +1365,15 @@
             <div>
               <ul class="bullets">
                 <li>канбан по этапам и режим списка;</li>
-                <li>фильтры по этапу, программе, источнику и дате;</li>
-                <li>поиск по имени, телефону, программе и переписке;</li>
-                <li>массовые операции и ручное создание заявки;</li>
-                <li>доступ только по паролю — раздел закрыт от индексации.</li>
+                <li>фильтры по этапу, программе и дате;</li>
+                <li>поиск по имени, телефону и переписке;</li>
+                <li>массовые операции и ручное создание;</li>
+                <li>вход по паролю, раздел закрыт от индексации.</li>
               </ul>
               <div class="card card--pink" style="margin-top: 16px; padding: 16px 18px">
                 <p style="font-size: 15px">
-                  Этапы: <b>Неразобранное → Не смогли связаться → Связались → Ждём оплаты →
-                  Подтвердили → Провели</b>, отдельно «Отказ».
+                  Этапы: <b>Неразобранное → Связались → Ждём оплаты → Подтвердили →
+                  Провели</b>, отдельно «Отказ».
                 </p>
               </div>
             </div>
@@ -1276,13 +1395,12 @@
             </div>
             <div>
               <ul class="bullets">
-                <li>контакты, программа, стоимость и ответы формы;</li>
-                <li>наличие согласий на обработку ПД и рассылку;</li>
-                <li>лента сообщений с клиентом, ответ уходит в тот же диалог;</li>
-                <li>заметка менеджера и история изменений;</li>
-                <li>на телефоне — одна панель за раз, без горизонтальной прокрутки.</li>
+                <li>контакты, программа, стоимость, ответы формы;</li>
+                <li>согласия на обработку ПД и рассылку;</li>
+                <li>переписка: ответ уходит в тот же диалог;</li>
+                <li>заметки и история изменений.</li>
               </ul>
-              <p class="marker" style="margin-top: 18px">менеджеру не нужно открывать мессенджер отдельно</p>
+              <p class="marker" style="margin-top: 18px">мессенджер открывать не нужно</p>
             </div>
           </div>
         </section>
@@ -1302,11 +1420,11 @@
             </div>
             <div>
               <ul class="bullets">
-                <li>дата разбирается из ответов формы, без ручного ввода;</li>
+                <li>дата берётся из ответов формы;</li>
                 <li>сетка по программам с получасовыми строками;</li>
-                <li>блок «Без точной даты» для заявок без даты;</li>
-                <li>два источника: заявки и события Apple Calendar;</li>
-                <li>перенос события в календаре меняет дату заявки.</li>
+                <li>блок «Без точной даты»;</li>
+                <li>заявки и события Apple Calendar в одном виде;</li>
+                <li>перенос события меняет дату заявки.</li>
               </ul>
             </div>
           </div>
@@ -1327,8 +1445,7 @@
                 <img src="../screenshots/12-crm-reports.png" alt="Отчёты по финансам" />
               </div>
               <p style="font-size: 15px; margin-top: 10px">
-                Поступления, расходы по категориям, прибыль, средний чек, графики и выгрузка
-                CSV.
+                Поступления, расходы, прибыль, средний чек, графики и CSV.
               </p>
             </div>
             <div>
@@ -1336,8 +1453,7 @@
                 <img src="../screenshots/13-crm-analytics.png" alt="Аналитика изменений" />
               </div>
               <p style="font-size: 15px; margin-top: 10px">
-                История событий, прошедшие шоу и удалённые сделки: кто, когда и на какой этап
-                перевёл заявку.
+                История событий, прошедшие шоу и удалённые сделки.
               </p>
             </div>
           </div>
@@ -1353,42 +1469,51 @@
             <div class="num">13</div>
           </div>
           <div class="grid cols-2">
-            <div class="card card--green">
+            <div
+              class="card card--green"
+              style="display: flex; flex-direction: column; min-height: 318px"
+            >
               <h3>Wazzup: один диалог — одна заявка</h3>
               <ul>
-                <li>подтверждение клиенту по номеру телефона;</li>
-                <li>каналы пробуются по очереди, отправка останавливается на первом успешном —
-                  без дублей;</li>
-                <li>входящие сообщения принимаются на вебхук с секретным токеном;</li>
-                <li>ответ менеджера из карточки уходит в тот же диалог;</li>
-                <li>таймаут обращения к сервису — 8 секунд, сбой не теряет заявку.</li>
+                <li>подтверждение клиенту по телефону;</li>
+                <li>каналы по очереди, без дублей;</li>
+                <li>входящие — на вебхук с секретным токеном;</li>
+                <li>ответ менеджера из карточки уходит в диалог.</li>
               </ul>
+              <div class="chips" style="margin-top: auto">
+                <span>Telegram</span><span>WhatsApp</span><span>MAX</span
+                ><span>ВКонтакте</span>
+              </div>
             </div>
-            <div class="card card--violet" style="border-top: 5px solid #7c5cd6">
+            <div
+              class="card card--violet"
+              style="border-top: 5px solid #7c5cd6; display: flex; flex-direction: column; min-height: 318px"
+            >
               <h3>Apple Calendar по CalDAV</h3>
               <ul>
-                <li>два календаря: «заявки» (из карточек) и «события» (полный CRUD);</li>
-                <li>PROPFIND и REPORT обслуживает отдельный слой, а не обработчик маршрута;</li>
-                <li>событие определяется адресом ресурса, а не UID из ICS;</li>
-                <li>подключение в один клик: профиль <code>.mobileconfig</code> или QR-код на 10 минут;</li>
-                <li>отдельный отзываемый пароль приложения, HTTP Basic по HTTPS.</li>
+                <li>два календаря: «заявки» и «события»;</li>
+                <li>PROPFIND и REPORT — в отдельном слое;</li>
+                <li>подключение одним профилем или QR-кодом.</li>
               </ul>
+              <div class="chips" style="margin-top: auto">
+                <span>Профиль .mobileconfig</span><span>QR на 10 минут</span
+                ><span>Пароль приложения</span>
+              </div>
             </div>
           </div>
           <div class="grid cols-2" style="margin-top: 16px">
-            <div class="card card--yellow" style="padding: 15px 20px">
+            <div class="card card--yellow" style="padding: 17px 20px">
               <p style="font-size: 15.5px">
-                <b>Синхронизация отзывов ВКонтакте</b> — отдельной командой, снимок в
-                репозитории, последняя успешная версия как резерв.
+                <b>Отзывы ВКонтакте</b> — синхронизация командой, снимок в репозитории.
               </p>
             </div>
-            <div class="card card--pink" style="padding: 15px 20px">
+            <div class="card card--pink" style="padding: 17px 20px">
               <p style="font-size: 15.5px">
-                <b>Экспорт CSV</b> из отчётов — чтобы бухгалтерия не просила выгрузку
-                отдельно.
+                <b>Экспорт CSV</b> из отчётов — без ручных выгрузок для бухгалтерии.
               </p>
             </div>
           </div>
+          <p class="marker" style="margin-top: 16px">одно окно вместо трёх приложений</p>
         </section>
 
         <!-- 15. Безопасность -->
@@ -1400,39 +1525,41 @@
             </div>
             <div class="num">14</div>
           </div>
-          <div class="grid cols-3">
-            <div class="card card--pink">
+          <div class="grid cols-3" style="align-items: stretch">
+            <div class="card card--pink" style="min-height: 300px">
               <h3>Доступ</h3>
               <ul>
-                <li>логин и пароль, сессия — подписанная HttpOnly-cookie на 12 часов;</li>
-                <li>каждая страница и каждый метод API проверяют сессию сами;</li>
-                <li>в production без заданного пароля раздел закрыт.</li>
+                <li>логин и пароль, сессия в HttpOnly-cookie на 12 часов;</li>
+                <li>страницы и API проверяют сессию сами;</li>
+                <li>без заданного пароля раздел закрыт.</li>
               </ul>
             </div>
-            <div class="card card--cyan">
+            <div class="card card--cyan" style="min-height: 300px">
               <h3>Данные</h3>
               <ul>
                 <li>файл на сервере заказчика, права 0600;</li>
-                <li>атомарная запись: временный файл и переименование;</li>
-                <li>старые записи нормализуются при чтении — данные не теряются.</li>
+                <li>атомарная запись через временный файл;</li>
+                <li>старые записи нормализуются при чтении.</li>
               </ul>
             </div>
-            <div class="card card--yellow">
+            <div class="card card--yellow" style="min-height: 300px">
               <h3>Границы</h3>
               <ul>
                 <li>серверные ключи не попадают в клиентский код;</li>
-                <li>CRM закрыта от индексации, передача — только по HTTPS;</li>
-                <li>тексты клиентов не пишутся в журналы сервера;</li>
-                <li>журнал nginx — с ротацией до 29 суток.</li>
+                <li>CRM закрыта от индексации, трафик — HTTPS;</li>
+                <li>тексты клиентов не пишутся в журналы.</li>
               </ul>
             </div>
           </div>
           <div class="card" style="margin-top: 18px; padding: 18px 22px">
             <p style="font-size: 17px">
-              <b>Отдельно про публичность.</b> В репозиторий практики не попали реквизиты
-              заказчика, договор, адрес базы практики и реальные заявки клиентов. Скриншоты и
-              видео сняты на тестовых данных во временном хранилище.
+              <b>Публичность.</b> Реквизиты, договор, адрес базы практики и реальные заявки
+              клиентов в репозиторий не попали. Скриншоты и видео сняты на тестовых данных.
             </p>
+          </div>
+          <div class="chips" style="margin-top: 16px">
+            <span>HTTPS</span><span>права 0600</span><span>HttpOnly-cookie</span
+            ><span>noindex</span><span>ротация журналов</span>
           </div>
         </section>
 
@@ -1482,22 +1609,21 @@
               <td class="check">без горизонтального скролла</td>
             </tr>
           </table>
-          <div class="two-col" style="margin-top: 20px; flex: 1">
+          <div class="two-col" style="margin-top: 20px; flex: 0 0 auto">
             <div>
               <p style="font-size: 17px">
-                <b>Что покрыто.</b> Цены и выборки программ, отзывы и ссылки, валидация
-                заявки, пагинация, календарные данные, слой iCalendar и слоты CalDAV, разбор
-                входящих сообщений.
+                <b>Что покрыто.</b> Цены и выборки программ, отзывы, валидация заявки,
+                пагинация, слой iCalendar и слоты CalDAV, разбор входящих сообщений.
               </p>
             </div>
             <div>
               <p style="font-size: 17px">
-                <b>E2E.</b> Доступность всех маршрутов, якоря каталога, 404, фильтры отзывов,
-                мобильное меню, отправка заявки, закрытость CRM, метаданные и карта сайта — на
-                реальной сборке, а не на dev-сервере.
+                <b>E2E.</b> Все маршруты, якоря каталога, 404, фильтры отзывов, мобильное меню,
+                отправка заявки, закрытость CRM, метаданные — на реальной сборке.
               </p>
             </div>
           </div>
+          <p class="marker" style="margin-top: 40px">всё это — на каждом pull request</p>
         </section>
 
         <!-- 17. Адаптив -->
@@ -1520,7 +1646,7 @@
               <img src="../screenshots/16-mobile-booking.png" alt="Форма заявки на телефоне" />
             </div>
           </div>
-          <p class="caption">на телефоне форма заявки проходит те же шаги без потери полей</p>
+          <p class="caption">те же шаги формы — от 320 пикселей</p>
         </section>
 
         <!-- 18. Видео -->
@@ -1542,8 +1668,8 @@
             <img class="video-poster" src="assets/poster.jpg" alt="Кадр демонстрации: первый экран сайта" />
           </div>
           <p style="font-size: 15.5px; margin-top: 14px" class="hint">
-            Главная → каталог → карточка → отзывы → форма заявки → вход в CRM → карточка →
-            календарь → отчёты → аналитика. Файл: <code>presentation/assets/demo.mp4</code>.
+            Главная → каталог → программа → отзывы → заявка → CRM → календарь → отчёты.
+            Файл: <code>presentation/assets/demo.mp4</code>.
           </p>
         </section>
 
@@ -1560,62 +1686,75 @@
             <div class="card card--pink">
               <h3>Передано заказчику</h3>
               <ul>
-                <li>публичный сайт с каталогом, отзывами и формой заявки;</li>
-                <li>мини-CRM: доска, карточка, календарь, отчёты, аналитика;</li>
-                <li>интеграции Wazzup и Apple Calendar;</li>
-                <li>тесты, CI/CD и развёрнутый сайт с HTTPS.</li>
+                <li>сайт с каталогом, отзывами и формой заявки;</li>
+                <li>мини-CRM: доска, календарь, отчёты, аналитика;</li>
+                <li>интеграции, тесты, CI/CD и сайт на HTTPS.</li>
               </ul>
             </div>
             <div class="card card--cyan">
               <h3>Чему научилась</h3>
               <ul>
-                <li>проектировать модель данных под реальные ограничения;</li>
-                <li>не доверять клиенту и проверять всё повторно на сервере;</li>
-                <li>писать тесты, которые проверяют сценарии, а не реализацию;</li>
-                <li>оставлять честные заглушки там, где нет данных — вместо выдумок.</li>
+                <li>проектировать данные под реальные ограничения;</li>
+                <li>проверять всё повторно на сервере;</li>
+                <li>писать тесты на сценарии, а не на реализацию.</li>
               </ul>
             </div>
           </div>
           <div class="grid cols-3" style="margin-top: 16px">
             <div class="card card--yellow" style="padding: 14px 18px">
-              <p style="font-size: 15px"><b>Трудность:</b> CalDAV не обслуживается штатными обработчиками — вынесен отдельный слой.</p>
+              <p style="font-size: 15px"><b>Трудность:</b> CalDAV — вне штатных обработчиков, вынесен отдельный слой.</p>
             </div>
             <div class="card card--yellow" style="padding: 14px 18px">
-              <p style="font-size: 15px"><b>Трудность:</b> один диалог — одна заявка, иначе дубликаты при каждом сообщении.</p>
+              <p style="font-size: 15px"><b>Трудность:</b> один диалог — одна заявка, иначе дубликаты.</p>
             </div>
             <div class="card card--yellow" style="padding: 14px 18px">
-              <p style="font-size: 15px"><b>Трудность:</b> цены без подтверждения нельзя придумывать — только заглушки.</p>
+              <p style="font-size: 15px"><b>Трудность:</b> неподтверждённые цены — только заглушки.</p>
             </div>
+          </div>
+          <div class="stats">
+            <div><b>36</b><span>часов практики</span></div>
+            <div><b>31</b><span>страница сайта</span></div>
+            <div><b>17</b><span>программ</span></div>
+            <div><b>342</b><span>модульных теста</span></div>
+            <div><b>78</b><span>E2E-сценариев</span></div>
           </div>
         </section>
 
         <!-- 20. Финал -->
         <section class="slide final">
           <p class="kicker" style="color: var(--yellow)">Спасибо за внимание</p>
-          <h2>Документы и материалы практики</h2>
-          <p style="margin-top: 14px; max-width: 60ch">
-            Техническое задание, дневник, отчёт, описание архитектуры, скриншоты и эта
-            презентация собраны в публичном репозитории.
-          </p>
-          <div class="final-grid">
+          <h2>Сайт опубликован</h2>
+          <div class="publish">
+            <div class="publish__body">
+              <p class="publish__label">Адреса</p>
+              <p class="publish__urls">химия-чудес.рф<span>·</span>ximchud.ru</p>
+              <p class="publish__sub">
+                HTTPS, свой домен, автоматический деплой из <code>master</code>. Материалы
+                практики — в публичном репозитории <b>github.com/kruStrip/ximchud-practice</b>.
+              </p>
+            </div>
+            <div class="qr-card">
+              <img src="assets/qr.png" alt="QR-код со ссылкой на сайт ximchud.ru" />
+              <span>наведите камеру</span>
+            </div>
+          </div>
+          <div class="final-grid" style="margin-top: 22px">
             <div class="final-card">
               <b>Код проекта</b>
-              Закрытый репозиторий заказчика, доступ по запросу. В публичном репозитории —
-              документация, скриншоты и презентация.
+              Закрытый репозиторий заказчика, доступ по запросу.
             </div>
             <div class="final-card">
               <b>Что не вошло</b>
-              Реквизиты и договор с ИП, адрес базы практики, реальные заявки и переписка
-              клиентов — остались вне публикации.
+              Реквизиты и договор, адрес базы практики, реальные заявки клиентов.
             </div>
             <div class="final-card">
               <b>Контакты</b>
               Котельникова Екатерина Андреевна<br />
               4 курс, группа 9/4-РПО-23/1<br />
-              АНО ПОО «Академия ТОП», Санкт-Петербург
+              АНО ПОО «Академия ТОП»
             </div>
           </div>
-          <p class="marker" style="margin-top: 34px; color: var(--yellow)">
+          <p class="marker" style="margin-top: 26px; color: var(--yellow)">
             практика 21–25 декабря 2026 · 36 часов
           </p>
         </section>

@@ -33,6 +33,16 @@ screenshots/   16 скриншотов сайта и мини-CRM (дескто�
 | Презентация (PDF) | [`presentation/presentation.pdf`](presentation/presentation.pdf) |
 | Демонстрация (видео) | [`presentation/assets/demo.mp4`](presentation/assets/demo.mp4) |
 
+## Сайт в продакшене
+
+Проект развёрнут и работает на реальных данных заказчика по двум адресам:
+
+- <https://ximchud.ru>
+- <https://химия-чудес.рф>
+
+QR-код со ссылкой на сайт — [`presentation/assets/qr.png`](presentation/assets/qr.png);
+он же стоит на последнем слайде презентации.
+
 ## Как открыть презентацию
 
 - **Онлайн** — <https://krustrip.github.io/ximchud-practice/presentation/>
