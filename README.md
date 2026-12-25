@@ -35,6 +35,9 @@ screenshots/   16 скриншотов сайта и мини-CRM (дескто�
 
 ## Как открыть презентацию
 
+- **Онлайн** — <https://krustrip.github.io/ximchud-practice/presentation/>
+  (GitHub Pages, работает без скачивания; там же документы —
+  <https://krustrip.github.io/ximchud-practice/>).
 - **HTML-версия** — откройте `presentation/index.html` в браузере. Файл
   самодостаточный: шрифты и видео лежат рядом в `presentation/assets/`,
   интернет не нужен. Управление: `←` / `→` или клик по левой/правой части
