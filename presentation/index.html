@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Химия Чудес — сайт и мини-CRM · защита практики</title>
+    <style>
+      @font-face {
+        font-family: "Nunito";
+        src: url("assets/fonts/nunito-400-900-cyrillic.woff2") format("woff2");
+        font-weight: 400 900;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Nunito";
+        src: url("assets/fonts/nunito-400-900-latin.woff2") format("woff2");
+        font-weight: 400 900;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20BD,
+          U+2116, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Rubik";
+        src: url("assets/fonts/rubik-400-600-cyrillic.woff2") format("woff2");
+        font-weight: 400 600;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Rubik";
+        src: url("assets/fonts/rubik-400-600-latin.woff2") format("woff2");
+        font-weight: 400 600;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20BD,
+          U+2116, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Caveat";
+        src: url("assets/fonts/caveat-500-700-cyrillic.woff2") format("woff2");
+        font-weight: 500 700;
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+
+      :root {
+        --ink: #17203a;
+        --ink-soft: #3a435a;
+        --ink-muted: #5b6478;
+        --paper: #fbf9f3;
+        --paper-deep: #e9e6df;
+        --white: #ffffff;
+        --blue: #2f5dbf;
+        --sky: #2f8fd6;
+        --cyan: #5bc8dc;
+        --yellow: #ffd23f;
+        --pink: #d92f7d;
+        --green: #2f9e44;
+        --violet: #7c5cd6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #101728;
+        font-family: "Rubik", system-ui, sans-serif;
+        color: var(--ink);
+        overflow: hidden;
+      }
+
+      #viewport {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      #stage {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        transform-origin: center center;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 56px 68px 54px;
+        background: var(--paper);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        border-radius: 10px;
+        background-image: radial-gradient(circle at 1px 1px, #d9d5cb 1px, transparent 0);
+        background-size: 26px 26px;
+      }
+
+      .slide.is-active {
+        display: flex;
+      }
+
+      .slide::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 8px;
+        background: linear-gradient(
+          90deg,
+          var(--pink) 0 25%,
+          var(--yellow) 25% 50%,
+          var(--cyan) 50% 75%,
+          var(--green) 75% 100%
+        );
+        opacity: 0.9;
+      }
+
+      .kicker {
+        font: 600 15px/1 "Rubik", sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--pink);
+        margin: 0 0 14px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Nunito", sans-serif;
+        margin: 0;
+        color: var(--ink);
+      }
+
+      h1 {
+        font-size: 62px;
+        line-height: 1.03;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: 40px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+
+      h3 {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      p,
+      li {
+        font-size: 19px;
+        line-height: 1.45;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      .lead {
+        font-size: 22px;
+        line-height: 1.42;
+        color: var(--ink-soft);
+        max-width: 62ch;
+      }
+
+      .accent-pink {
+        color: var(--pink);
+      }
+      .accent-cyan {
+        color: #1c8fa5;
+      }
+      .accent-yellow {
+        background: linear-gradient(transparent 58%, rgba(255, 210, 63, 0.75) 58%);
+      }
+
+      .marker {
+        font-family: "Caveat", cursive;
+        font-weight: 700;
+        font-size: 30px;
+        color: var(--pink);
+        transform: rotate(-2.5deg);
+        display: inline-block;
+      }
+
+      .slide-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 26px;
+      }
+
+      .slide-head__text {
+        max-width: 72%;
+      }
+
+      .num {
+        font: 800 60px/1 "Nunito", sans-serif;
+        color: rgba(23, 32, 58, 0.1);
+        letter-spacing: -0.04em;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .card {
+        background: var(--white);
+        border: 1px solid rgba(23, 32, 58, 0.1);
+        border-radius: 18px;
+        padding: 22px 24px;
+        box-shadow: 0 10px 30px rgba(23, 32, 58, 0.07);
+      }
+
+      .card h3 {
+        margin-bottom: 8px;
+      }
+
+      .card p,
+      .card li {
+        font-size: 16.5px;
+        line-height: 1.42;
+      }
+
+      .card ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      .card li + li {
+        margin-top: 5px;
+      }
+
+      .card--pink {
+        border-top: 5px solid var(--pink);
+      }
+      .card--yellow {
+        border-top: 5px solid var(--yellow);
+      }
+      .card--cyan {
+        border-top: 5px solid var(--cyan);
+      }
+      .card--green {
+        border-top: 5px solid var(--green);
+      }
+
+      .stats {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        flex: 1 1 0;
+        min-width: 130px;
+        background: var(--white);
+        border-radius: 16px;
+        padding: 16px 18px;
+        border: 1px solid rgba(23, 32, 58, 0.1);
+      }
+
+      .stat__value {
+        font: 900 36px/1 "Nunito", sans-serif;
+        color: var(--blue);
+        letter-spacing: -0.03em;
+      }
+
+      .stat__label {
+        font-size: 14.5px;
+        line-height: 1.3;
+        color: var(--ink-muted);
+        margin-top: 6px;
+      }
+
+      .shot {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(23, 32, 58, 0.14);
+        box-shadow: 0 18px 40px rgba(23, 32, 58, 0.16);
+        background: var(--white);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .shot--browser {
+        position: relative;
+        padding-top: 26px;
+        background: #e7e4dc;
+      }
+
+      .shot--browser::before {
+        content: "";
+        position: absolute;
+        top: 9px;
+        left: 14px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #d98b8b;
+        box-shadow: 16px 0 0 #e8c27a, 32px 0 0 #a8cd93;
+      }
+
+      .shot--browser img {
+        border-radius: 0 0 13px 13px;
+      }
+
+      /* Мягкий низ: видно, что страница продолжается ниже кадра. */
+      .two-col > .shot--browser::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 38px;
+        background: linear-gradient(180deg, rgba(251, 249, 243, 0) 0%, rgba(251, 249, 243, 0.92) 78%);
+        border-radius: 0 0 13px 13px;
+        pointer-events: none;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 34px;
+        align-items: stretch;
+        flex: 1;
+        min-height: 0;
+      }
+
+      /* Скриншот в колонке занимает всю высоту, кадрируясь сверху. */
+      .two-col > .shot--browser {
+        height: 100%;
+        min-height: 0;
+      }
+
+      .two-col > .shot--browser img {
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .two-col--wide {
+        grid-template-columns: 1.35fr 1fr;
+      }
+
+      .bullets {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .bullets li {
+        position: relative;
+        padding-left: 28px;
+        margin-bottom: 12px;
+        font-size: 18px;
+      }
+
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        background: var(--yellow);
+        transform: rotate(45deg);
+      }
+
+      .bullets li:nth-child(2n)::before {
+        background: var(--cyan);
+      }
+      .bullets li:nth-child(3n)::before {
+        background: var(--pink);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 16px;
+      }
+
+      .chip {
+        font: 600 14px/1 "Rubik", sans-serif;
+        padding: 9px 13px;
+        border-radius: 999px;
+        background: var(--white);
+        border: 1px solid rgba(23, 32, 58, 0.14);
+        color: var(--ink);
+      }
+
+      /* ---------- титульный ---------- */
+      .title-slide {
+        background: var(--ink);
+        background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.11) 1px, transparent 0);
+        background-size: 30px 30px;
+        color: #fff;
+        justify-content: center;
+      }
+
+      .title-slide::after {
+        height: 10px;
+      }
+
+      .title-slide h1 {
+        color: #fff;
+        font-size: 74px;
+      }
+
+      .title-slide .lead {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .title-slide .kicker {
+        color: var(--yellow);
+        font-size: 14px;
+      }
+
+      .title-meta {
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .title-meta strong {
+        display: block;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font: 600 13.5px/1 "Rubik", sans-serif;
+        color: #fff;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .badge::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      /* ---------- схема ---------- */
+      .arch {
+        display: grid;
+        grid-template-rows: auto auto auto;
+        gap: 14px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .arch-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .arch-row--1 {
+        grid-template-columns: 1fr;
+      }
+      .arch-row--2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .arch-box {
+        border-radius: 14px;
+        padding: 15px 18px;
+        background: var(--white);
+        border: 1px solid rgba(23, 32, 58, 0.12);
+        font-size: 15px;
+        line-height: 1.35;
+        color: var(--ink-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .arch-box b {
+        font-family: "Nunito", sans-serif;
+        font-size: 16.5px;
+        color: var(--ink);
+      }
+
+      .arch-box--ink {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .arch-box--ink b {
+        color: #fff;
+      }
+
+      .arch-box--accent {
+        background: #fff8dc;
+        border-color: rgba(255, 210, 63, 0.55);
+      }
+
+      .arch-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .arch-arrow {
+        text-align: center;
+        font-size: 18px;
+        color: rgba(23, 32, 58, 0.35);
+        line-height: 1;
+        margin: -6px 0 -4px;
+      }
+
+      /* ---------- телефоны ---------- */
+      .phones {
+        display: flex;
+        gap: 26px;
+        justify-content: center;
+        align-items: flex-start;
+        flex: 1;
+        min-height: 0;
+        padding-top: 4px;
+      }
+
+      .phone {
+        width: 292px;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 7px solid #1b2540;
+        box-shadow: 0 16px 34px rgba(23, 32, 58, 0.22);
+        background: #1b2540;
+        position: relative;
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 74px;
+        height: 7px;
+        border-radius: 999px;
+        background: #48516b;
+        z-index: 2;
+      }
+
+      .phone img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .phone--down {
+        margin-top: 26px;
+      }
+
+      .caption {
+        font-family: "Caveat", cursive;
+        font-size: 27px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        text-align: center;
+        margin-top: 14px;
+      }
+
+      /* ---------- таблица ---------- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 16px;
+        background: var(--white);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(23, 32, 58, 0.07);
+      }
+
+      th {
+        text-align: left;
+        font: 700 14px/1.2 "Nunito", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        background: #f3f0e8;
+        padding: 12px 16px;
+      }
+
+      td {
+        padding: 11px 16px;
+        border-top: 1px solid rgba(23, 32, 58, 0.08);
+        color: var(--ink-soft);
+        vertical-align: top;
+      }
+
+      td b {
+        color: var(--ink);
+      }
+
+      .check {
+        color: var(--green);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      /* ---------- финал ---------- */
+      .final {
+        background: var(--ink);
+        background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.11) 1px, transparent 0);
+        background-size: 30px 30px;
+        color: #fff;
+        justify-content: center;
+      }
+
+      .final h2 {
+        color: #fff;
+        font-size: 54px;
+      }
+
+      .final p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 21px;
+      }
+
+      .final-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 34px;
+      }
+
+      .final-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        padding: 20px;
+        font-size: 15.5px;
+        line-height: 1.42;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .final-card b {
+        display: block;
+        color: #fff;
+        font-family: "Nunito", sans-serif;
+        font-size: 19px;
+        margin-bottom: 7px;
+      }
+
+      /* ---------- видео ---------- */
+      .video-wrap {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+      }
+
+      video {
+        aspect-ratio: 16 / 9;
+        height: 100%;
+        max-height: 470px;
+        width: auto;
+        max-width: 100%;
+        border-radius: 16px;
+        border: 1px solid rgba(23, 32, 58, 0.15);
+        box-shadow: 0 20px 46px rgba(23, 32, 58, 0.2);
+        background: #101728;
+      }
+
+      /* ---------- хром ---------- */
+      #chrome {
+        position: fixed;
+        inset: auto 0 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px;
+        font: 500 13px/1 "Rubik", sans-serif;
+        color: rgba(255, 255, 255, 0.62);
+        background: linear-gradient(transparent, rgba(8, 12, 22, 0.85));
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #chrome a,
+      #chrome button {
+        pointer-events: auto;
+      }
+
+      #counter {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.08em;
+      }
+
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--yellow);
+        width: 0;
+        z-index: 11;
+        transition: width 0.25s ease;
+      }
+
+      .hint {
+        opacity: 0.72;
+      }
+
+      .nav-btn {
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border-radius: 999px;
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-left: 8px;
+      }
+
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .chrome-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .video-poster {
+        display: none;
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(23, 32, 58, 0.14);
+      }
+
+      /* ---------- печать / PDF ---------- */
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+          background: #fff;
+        }
+
+        #viewport {
+          position: static;
+          display: block;
+        }
+
+        #stage {
+          width: auto;
+          height: auto;
+          transform: none !important;
+        }
+
+        #chrome,
+        #progress {
+          display: none !important;
+        }
+
+        .slide {
+          display: flex !important;
+          position: relative;
+          width: 1280px;
+          height: 720px;
+          border-radius: 0;
+          box-shadow: none;
+          break-after: page;
+          page-break-after: always;
+        }
+
+        .slide:last-child {
+          break-after: auto;
+          page-break-after: auto;
+        }
+
+        video {
+          display: none;
+        }
+
+        .video-poster {
+          display: block;
+          width: 100%;
+          max-height: 430px;
+          object-fit: contain;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress"></div>
+    <div id="viewport">
+      <div id="stage">
+        <!-- 1. Титул -->
+        <section class="slide title-slide is-active">
+          <p class="kicker">
+            Производственная практика · 09.02.07 «Информационные системы и программирование»
+          </p>
+          <h1>«Химия Чудес»:<br />сайт и мини-CRM<br />выездной лаборатории</h1>
+          <p class="lead" style="margin-top: 22px; max-width: 56ch">
+            Веб-сайт с каталогом программ, отзывами и формой заявки и закрытый модуль
+            управления заявками для организатора научных шоу в Санкт-Петербурге.
+          </p>
+          <div style="margin-top: 26px">
+            <span class="badge">Проект работает на реальных данных заказчика</span>
+          </div>
+          <div class="title-meta">
+            <div>
+              <strong>Котельникова Екатерина Андреевна</strong>
+              4 курс, группа 9/4-РПО-23/1
+            </div>
+            <div>
+              <strong>База практики</strong>
+              ИП Котельникова Т. А., лаборатория «Химия Чудес»
+            </div>
+            <div>
+              <strong>21–25 декабря 2026 · 36 часов</strong>
+              Руководитель от колледжа: Макаров М. Н.
+            </div>
+            <div>
+              <strong>АНО ПОО «Академия ТОП»</strong>
+              Санкт-Петербург, 2026
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Задача -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">01 · Задача</p>
+              <h2>Заявки терялись между мессенджерами</h2>
+            </div>
+            <div class="num">01</div>
+          </div>
+          <div class="two-col">
+            <div>
+              <p class="lead">
+                Логика организации шоу была в переписках: ВКонтакте, Telegram, WhatsApp,
+                телефон. Кто-то уже ответил, кто-то ждёт, кто-то оплатил — всё в разных
+                местах, без единой картины.
+              </p>
+              <ul class="bullets" style="margin-top: 24px">
+                <li>нет единого списка обращений и этапов их обработки;</li>
+                <li>не видно, какие шоу уже проведены, а какие только согласуются;</li>
+                <li>цены и программы дублируются в сообщениях и расходятся;</li>
+                <li>нет публичной витрины: клиент не может выбрать программу сам.</li>
+              </ul>
+            </div>
+            <div class="grid" style="gap: 14px">
+              <div class="card card--pink">
+                <h3>Что нужно было</h3>
+                <p>
+                  Одна точка входа для клиента — сайт. Одно рабочее место для менеджера —
+                  мини-CRM. Данные не должны дублироваться.
+                </p>
+              </div>
+              <div class="card card--cyan">
+                <h3>Ограничения</h3>
+                <p>
+                  Один менеджер, без выделенного сервера и без бюджета на внешние сервисы.
+                  Данные — персональные, значит минимум внешних обработчиков.
+                </p>
+              </div>
+              <div class="card card--yellow">
+                <h3>Роль практиканта</h3>
+                <p>
+                  Полный цикл: анализ требований, проектирование, разработка, интеграции,
+                  тесты, документация и подготовка к развёртыванию.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Объём -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">02 · Что сделано</p>
+              <h2>Два контура в одном приложении</h2>
+            </div>
+            <div class="num">02</div>
+          </div>
+          <div class="stats" style="margin-bottom: 22px">
+            <div class="stat">
+              <div class="stat__value">17</div>
+              <div class="stat__label">программ в каталоге со своими карточками</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">178</div>
+              <div class="stat__label">отзывов из сообщества ВКонтакте</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">342</div>
+              <div class="stat__label">модульных теста в 23 файлах</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">78</div>
+              <div class="stat__label">E2E-тестов в 14 сценариях</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">36 ч</div>
+              <div class="stat__label">практики: 21–25 декабря 2026</div>
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div class="card card--pink">
+              <h3>Публичный контур</h3>
+              <ul>
+                <li>главная страница, каталог и 17 карточек программ;</li>
+                <li>раздел отзывов с фильтрами и фотографиями;</li>
+                <li>трёхшаговая форма заявки;</li>
+                <li>юридические документы, 404, карта сайта и robots.txt.</li>
+              </ul>
+            </div>
+            <div class="card card--cyan">
+              <h3>Закрытый контур — мини-CRM</h3>
+              <ul>
+                <li>доска по этапам и список заявок, фильтры и поиск;</li>
+                <li>карточка клиента: переписка, заметки, история;</li>
+                <li>календарь, отчёты, аналитика;</li>
+                <li>вход по паролю, данные — на сервере заказчика.</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top: 16px; font-size: 15.5px" class="hint">
+            Плюс интеграции: Wazzup (Telegram, WhatsApp, MAX, ВКонтакте) и Apple Calendar
+            по протоколу CalDAV.
+          </p>
+        </section>
+
+        <!-- 4. Стек -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">03 · Технологии</p>
+              <h2>Минимум зависимостей, максимум типов</h2>
+            </div>
+            <div class="num">03</div>
+          </div>
+          <div class="two-col">
+            <table>
+              <tr>
+                <th>Слой</th>
+                <th>Решение</th>
+              </tr>
+              <tr>
+                <td><b>Фреймворк</b></td>
+                <td>Next.js 16, App Router, серверные компоненты</td>
+              </tr>
+              <tr>
+                <td><b>Интерфейс</b></td>
+                <td>React 19</td>
+              </tr>
+              <tr>
+                <td><b>Язык</b></td>
+                <td>TypeScript, строгая типизация</td>
+              </tr>
+              <tr>
+                <td><b>Стили</b></td>
+                <td>собственные глобальные CSS-файлы по назначению</td>
+              </tr>
+              <tr>
+                <td><b>Данные</b></td>
+                <td>JSON-файл на сервере, атомарная запись, права 0600</td>
+              </tr>
+              <tr>
+                <td><b>Тесты</b></td>
+                <td>Vitest (модульные), Playwright (E2E)</td>
+              </tr>
+              <tr>
+                <td><b>Запуск</b></td>
+                <td>Docker, docker compose, nginx с HTTPS</td>
+              </tr>
+              <tr>
+                <td><b>CI/CD</b></td>
+                <td>GitHub Actions: проверки на PR, сборка и деплой из master</td>
+              </tr>
+            </table>
+            <div>
+              <div class="card card--yellow">
+                <h3>Осознанные ограничения</h3>
+                <p>
+                  В рантайме три зависимости — <code>next</code>, <code>react</code>,
+                  <code>react-dom</code>. Базы данных нет: один менеджер, один файл, простая
+                  резервная копия. Это решение, а не недоделка.
+                </p>
+              </div>
+              <div class="chips">
+                <span class="chip">Node.js 22 LTS</span>
+                <span class="chip">next/image + WebP</span>
+                <span class="chip">sharp</span>
+                <span class="chip">Vitest</span>
+                <span class="chip">Playwright</span>
+                <span class="chip">ESLint</span>
+                <span class="chip">GitHub Actions</span>
+                <span class="chip">CalDAV / iCalendar</span>
+                <span class="chip">Wazzup API</span>
+              </div>
+              <p class="marker" style="margin-top: 18px">контент — в типизированных модулях, а не в JSX</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Архитектура -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">04 · Архитектура</p>
+              <h2>Как это устроено внутри</h2>
+            </div>
+            <div class="num">04</div>
+          </div>
+          <div class="arch">
+            <div class="arch-row arch-row--1">
+              <div class="arch-box arch-box--ink">
+                <b>nginx · HTTPS</b>
+                Домены, редиректы, проксирование, методы CalDAV (PROPFIND / REPORT)
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-row arch-row--2">
+              <div class="arch-box arch-box--accent">
+                <b>Публичный контур</b>
+                / · /programs · /reviews · /booking · юридические документы
+              </div>
+              <div class="arch-box arch-box--accent">
+                <b>Закрытый контур</b>
+                /crm · /crm/calendar · /crm/reports · /crm/logs · /crm/settings
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-row arch-row--2">
+              <div class="arch-box">
+                <b>Next.js 16 · Node.js</b>
+                Серверные компоненты, 17 статически собранных карточек, API: /api/booking,
+                /api/crm/*, /api/wazzup/incoming
+              </div>
+              <div class="arch-row arch-row--2" style="gap: 12px">
+                <div class="arch-box">
+                  <b>Контент в Git</b>
+                  Программы, цены, отзывы, медиа, юридические тексты
+                </div>
+                <div class="arch-box">
+                  <b>Данные на диске</b>
+                  Заявки, вложения, финансы, события календаря
+                </div>
+              </div>
+            </div>
+            <div class="arch-row arch-row--1" style="margin-top: auto">
+              <div class="arch-box" style="font-size: 14.5px">
+                <b>Почему так</b>
+                Контент меняется редко и должен версионироваться — ему место в репозитории.
+                Заявки меняются постоянно и содержат персональные данные — им место на
+                сервере заказчика, в томе Docker, который сохраняется при обновлении.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Главная -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">05 · Публичный сайт</p>
+              <h2>Главная: витрина и первый шаг к заявке</h2>
+            </div>
+            <div class="num">05</div>
+          </div>
+          <div class="two-col two-col--wide">
+            <div class="shot shot--browser">
+              <img src="../screenshots/01-home-hero.png" alt="Первый экран сайта «Химия Чудес»" />
+            </div>
+            <div>
+              <ul class="bullets">
+                <li>первый экран с маскотом и понятным действием;</li>
+                <li>блок «О нас», карусель фотографий, основатели;</li>
+                <li>фильтруемая сетка программ прямо на главной;</li>
+                <li>безопасность, отзывы, контакты и мессенджеры;</li>
+                <li>анимации отключаются при <code>prefers-reduced-motion</code>.</li>
+              </ul>
+              <p class="marker" style="margin-top: 20px">всё содержимое — из модулей контента</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Каталог -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">06 · Каталог</p>
+              <h2>17 программ и карточка каждой</h2>
+            </div>
+            <div class="num">06</div>
+          </div>
+          <div class="two-col">
+            <div class="shot shot--browser">
+              <img src="../screenshots/04-programs.png" alt="Каталог программ" />
+            </div>
+            <div class="shot shot--browser">
+              <img src="../screenshots/05-program-card.png" alt="Карточка программы" />
+            </div>
+          </div>
+          <div class="grid cols-3" style="margin-top: 18px">
+            <div class="card card--pink" style="padding: 15px 18px">
+              <h3 style="font-size: 18px">Разделы</h3>
+              <p style="font-size: 15px">
+                Шоу для классов, шоу-уроки и лабораторные, праздники, мастер-классы, взрослым.
+              </p>
+            </div>
+            <div class="card card--yellow" style="padding: 15px 18px">
+              <h3 style="font-size: 18px">Карточки</h3>
+              <p style="font-size: 15px">
+                Статически генерируются на сборке: возраст, длительность, группа, стоимость.
+              </p>
+            </div>
+            <div class="card card--cyan" style="padding: 15px 18px">
+              <h3 style="font-size: 18px">Цены</h3>
+              <p style="font-size: 15px">
+                Только подтверждённые: сумма, «По договорённости» или «Уточнить стоимость».
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Отзывы -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">07 · Социальное доказательство</p>
+              <h2>178 отзывов с фотографиями</h2>
+            </div>
+            <div class="num">07</div>
+          </div>
+          <div class="two-col two-col--wide">
+            <div class="shot shot--browser">
+              <img src="../screenshots/06-reviews.png" alt="Раздел отзывов" />
+            </div>
+            <div>
+              <ul class="bullets">
+                <li>избранные отзывы и полная лента из темы ВКонтакте;</li>
+                <li>фильтр по тексту и постраничная загрузка;</li>
+                <li>фотографии открываются в лайтбоксе с удержанием фокуса;</li>
+                <li>данные берутся из снимка, а не с живого API при каждом заходе;</li>
+                <li>сбой синхронизации не ломает страницу — остаётся прошлая версия.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Форма -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">08 · Заявка</p>
+              <h2>Форма, которой можно доверять</h2>
+            </div>
+            <div class="num">08</div>
+          </div>
+          <div class="two-col">
+            <div class="shot shot--browser">
+              <img src="../screenshots/07-booking-form.png" alt="Многошаговая форма заявки" />
+            </div>
+            <div>
+              <table style="font-size: 15px">
+                <tr>
+                  <th>Шаг</th>
+                  <th>Что происходит</th>
+                </tr>
+                <tr>
+                  <td><b>1. Услуга</b></td>
+                  <td>выбор программы или «нужен совет»</td>
+                </tr>
+                <tr>
+                  <td><b>2. Детали</b></td>
+                  <td>уточняющие вопросы под каждую услугу</td>
+                </tr>
+                <tr>
+                  <td><b>3. Контакты</b></td>
+                  <td>имя, телефон, дата, согласия на обработку ПД</td>
+                </tr>
+              </table>
+              <ul class="bullets" style="margin-top: 18px">
+                <li>проверка полей дважды: на клиенте и повторно на сервере;</li>
+                <li>ловушка для ботов и лимит частоты по адресу;</li>
+                <li>сначала сохранение в CRM, потом уведомления в фоне;</li>
+                <li>если API недоступен — готовый текст во ВКонтакте.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. CRM-доска -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">09 · Мини-CRM</p>
+              <h2>Доска: от «Неразобранного» до «Провели»</h2>
+            </div>
+            <div class="num">09</div>
+          </div>
+          <div class="two-col two-col--wide">
+            <div class="shot shot--browser">
+              <img src="../screenshots/09-crm-board.png" alt="Доска заявок в мини-CRM" />
+            </div>
+            <div>
+              <ul class="bullets">
+                <li>канбан по этапам и режим списка;</li>
+                <li>фильтры по этапу, программе, источнику и дате;</li>
+                <li>поиск по имени, телефону, программе и переписке;</li>
+                <li>массовые операции и ручное создание заявки;</li>
+                <li>доступ только по паролю — раздел закрыт от индексации.</li>
+              </ul>
+              <div class="card card--pink" style="margin-top: 16px; padding: 16px 18px">
+                <p style="font-size: 15px">
+                  Этапы: <b>Неразобранное → Не смогли связаться → Связались → Ждём оплаты →
+                  Подтвердили → Провели</b>, отдельно «Отказ».
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Карточка -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">10 · Карточка заявки</p>
+              <h2>Вся переписка и вся история в одном месте</h2>
+            </div>
+            <div class="num">10</div>
+          </div>
+          <div class="two-col two-col--wide">
+            <div class="shot shot--browser">
+              <img src="../screenshots/10-crm-card.png" alt="Карточка заявки" />
+            </div>
+            <div>
+              <ul class="bullets">
+                <li>контакты, программа, стоимость и ответы формы;</li>
+                <li>наличие согласий на обработку ПД и рассылку;</li>
+                <li>лента сообщений с клиентом, ответ уходит в тот же диалог;</li>
+                <li>заметка менеджера и история изменений;</li>
+                <li>на телефоне — одна панель за раз, без горизонтальной прокрутки.</li>
+              </ul>
+              <p class="marker" style="margin-top: 18px">менеджеру не нужно открывать мессенджер отдельно</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. Календарь -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">11 · Календарь</p>
+              <h2>Месяц, неделя, день — и слоты по программам</h2>
+            </div>
+            <div class="num">11</div>
+          </div>
+          <div class="two-col two-col--wide">
+            <div class="shot shot--browser">
+              <img src="../screenshots/11-crm-calendar.png" alt="Календарь мини-CRM" />
+            </div>
+            <div>
+              <ul class="bullets">
+                <li>дата разбирается из ответов формы, без ручного ввода;</li>
+                <li>сетка по программам с получасовыми строками;</li>
+                <li>блок «Без точной даты» для заявок без даты;</li>
+                <li>два источника: заявки и события Apple Calendar;</li>
+                <li>перенос события в календаре меняет дату заявки.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. Отчёты и аналитика -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">12 · Деньги и история</p>
+              <h2>Отчёты, прибыль и аналитика</h2>
+            </div>
+            <div class="num">12</div>
+          </div>
+          <div class="two-col">
+            <div>
+              <div class="shot shot--browser">
+                <img src="../screenshots/12-crm-reports.png" alt="Отчёты по финансам" />
+              </div>
+              <p style="font-size: 15px; margin-top: 10px">
+                Поступления, расходы по категориям, прибыль, средний чек, графики и выгрузка
+                CSV.
+              </p>
+            </div>
+            <div>
+              <div class="shot shot--browser">
+                <img src="../screenshots/13-crm-analytics.png" alt="Аналитика изменений" />
+              </div>
+              <p style="font-size: 15px; margin-top: 10px">
+                История событий, прошедшие шоу и удалённые сделки: кто, когда и на какой этап
+                перевёл заявку.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. Интеграции -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">13 · Интеграции</p>
+              <h2>Сообщения и Apple Calendar</h2>
+            </div>
+            <div class="num">13</div>
+          </div>
+          <div class="grid cols-2">
+            <div class="card card--green">
+              <h3>Wazzup: один диалог — одна заявка</h3>
+              <ul>
+                <li>подтверждение клиенту по номеру телефона;</li>
+                <li>каналы пробуются по очереди, отправка останавливается на первом успешном —
+                  без дублей;</li>
+                <li>входящие сообщения принимаются на вебхук с секретным токеном;</li>
+                <li>ответ менеджера из карточки уходит в тот же диалог;</li>
+                <li>таймаут обращения к сервису — 8 секунд, сбой не теряет заявку.</li>
+              </ul>
+            </div>
+            <div class="card card--violet" style="border-top: 5px solid #7c5cd6">
+              <h3>Apple Calendar по CalDAV</h3>
+              <ul>
+                <li>два календаря: «заявки» (из карточек) и «события» (полный CRUD);</li>
+                <li>PROPFIND и REPORT обслуживает отдельный слой, а не обработчик маршрута;</li>
+                <li>событие определяется адресом ресурса, а не UID из ICS;</li>
+                <li>подключение в один клик: профиль <code>.mobileconfig</code> или QR-код на 10 минут;</li>
+                <li>отдельный отзываемый пароль приложения, HTTP Basic по HTTPS.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid cols-2" style="margin-top: 16px">
+            <div class="card card--yellow" style="padding: 15px 20px">
+              <p style="font-size: 15.5px">
+                <b>Синхронизация отзывов ВКонтакте</b> — отдельной командой, снимок в
+                репозитории, последняя успешная версия как резерв.
+              </p>
+            </div>
+            <div class="card card--pink" style="padding: 15px 20px">
+              <p style="font-size: 15.5px">
+                <b>Экспорт CSV</b> из отчётов — чтобы бухгалтерия не просила выгрузку
+                отдельно.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. Безопасность -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">14 · Безопасность</p>
+              <h2>Персональные данные под контролем</h2>
+            </div>
+            <div class="num">14</div>
+          </div>
+          <div class="grid cols-3">
+            <div class="card card--pink">
+              <h3>Доступ</h3>
+              <ul>
+                <li>логин и пароль, сессия — подписанная HttpOnly-cookie на 12 часов;</li>
+                <li>каждая страница и каждый метод API проверяют сессию сами;</li>
+                <li>в production без заданного пароля раздел закрыт.</li>
+              </ul>
+            </div>
+            <div class="card card--cyan">
+              <h3>Данные</h3>
+              <ul>
+                <li>файл на сервере заказчика, права 0600;</li>
+                <li>атомарная запись: временный файл и переименование;</li>
+                <li>старые записи нормализуются при чтении — данные не теряются.</li>
+              </ul>
+            </div>
+            <div class="card card--yellow">
+              <h3>Границы</h3>
+              <ul>
+                <li>серверные ключи не попадают в клиентский код;</li>
+                <li>CRM закрыта от индексации, передача — только по HTTPS;</li>
+                <li>тексты клиентов не пишутся в журналы сервера;</li>
+                <li>журнал nginx — с ротацией до 29 суток.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 18px; padding: 18px 22px">
+            <p style="font-size: 17px">
+              <b>Отдельно про публичность.</b> В репозиторий практики не попали реквизиты
+              заказчика, договор, адрес базы практики и реальные заявки клиентов. Скриншоты и
+              видео сняты на тестовых данных во временном хранилище.
+            </p>
+          </div>
+        </section>
+
+        <!-- 16. Тесты -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">15 · Качество</p>
+              <h2>Проверки на каждом изменении</h2>
+            </div>
+            <div class="num">15</div>
+          </div>
+          <table>
+            <tr>
+              <th>Проверка</th>
+              <th>Инструмент</th>
+              <th>Результат</th>
+            </tr>
+            <tr>
+              <td><b>Статический анализ</b></td>
+              <td>ESLint</td>
+              <td class="check">без ошибок</td>
+            </tr>
+            <tr>
+              <td><b>Типы</b></td>
+              <td><code>tsc --noEmit</code></td>
+              <td class="check">без ошибок</td>
+            </tr>
+            <tr>
+              <td><b>Модульные тесты</b></td>
+              <td>Vitest</td>
+              <td class="check">342 теста в 23 файлах</td>
+            </tr>
+            <tr>
+              <td><b>Сборка</b></td>
+              <td><code>next build</code></td>
+              <td class="check">31 статическая страница</td>
+            </tr>
+            <tr>
+              <td><b>E2E</b></td>
+              <td>Playwright, Chromium</td>
+              <td class="check">78 тестов в 14 сценариях</td>
+            </tr>
+            <tr>
+              <td><b>Адаптивность</b></td>
+              <td>ручная проверка 320–1920 px</td>
+              <td class="check">без горизонтального скролла</td>
+            </tr>
+          </table>
+          <div class="two-col" style="margin-top: 20px; flex: 1">
+            <div>
+              <p style="font-size: 17px">
+                <b>Что покрыто.</b> Цены и выборки программ, отзывы и ссылки, валидация
+                заявки, пагинация, календарные данные, слой iCalendar и слоты CalDAV, разбор
+                входящих сообщений.
+              </p>
+            </div>
+            <div>
+              <p style="font-size: 17px">
+                <b>E2E.</b> Доступность всех маршрутов, якоря каталога, 404, фильтры отзывов,
+                мобильное меню, отправка заявки, закрытость CRM, метаданные и карта сайта — на
+                реальной сборке, а не на dev-сервере.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 17. Адаптив -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">16 · Мобильные</p>
+              <h2>От 320 до 1920 пикселей</h2>
+            </div>
+            <div class="num">16</div>
+          </div>
+          <div class="phones">
+            <div class="phone">
+              <img src="../screenshots/14-mobile-home.png" alt="Главная на телефоне" />
+            </div>
+            <div class="phone phone--down">
+              <img src="../screenshots/15-mobile-programs.png" alt="Каталог на телефоне" />
+            </div>
+            <div class="phone">
+              <img src="../screenshots/16-mobile-booking.png" alt="Форма заявки на телефоне" />
+            </div>
+          </div>
+          <p class="caption">на телефоне форма заявки проходит те же шаги без потери полей</p>
+        </section>
+
+        <!-- 18. Видео -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">17 · Демонстрация</p>
+              <h2>Проход по сайту и мини-CRM</h2>
+            </div>
+            <div class="num">17</div>
+          </div>
+          <div class="video-wrap">
+            <video
+              controls
+              preload="metadata"
+              poster="assets/poster.jpg"
+              src="assets/demo.mp4"
+            ></video>
+            <img class="video-poster" src="assets/poster.jpg" alt="Кадр демонстрации: первый экран сайта" />
+          </div>
+          <p style="font-size: 15.5px; margin-top: 14px" class="hint">
+            Главная → каталог → карточка → отзывы → форма заявки → вход в CRM → карточка →
+            календарь → отчёты → аналитика. Файл: <code>presentation/assets/demo.mp4</code>.
+          </p>
+        </section>
+
+        <!-- 19. Итоги -->
+        <section class="slide">
+          <div class="slide-head">
+            <div class="slide-head__text">
+              <p class="kicker">18 · Итоги</p>
+              <h2>Что получилось за 36 часов</h2>
+            </div>
+            <div class="num">18</div>
+          </div>
+          <div class="grid cols-2">
+            <div class="card card--pink">
+              <h3>Передано заказчику</h3>
+              <ul>
+                <li>публичный сайт с каталогом, отзывами и формой заявки;</li>
+                <li>мини-CRM: доска, карточка, календарь, отчёты, аналитика;</li>
+                <li>интеграции Wazzup и Apple Calendar;</li>
+                <li>тесты, CI/CD и развёрнутый сайт с HTTPS.</li>
+              </ul>
+            </div>
+            <div class="card card--cyan">
+              <h3>Чему научилась</h3>
+              <ul>
+                <li>проектировать модель данных под реальные ограничения;</li>
+                <li>не доверять клиенту и проверять всё повторно на сервере;</li>
+                <li>писать тесты, которые проверяют сценарии, а не реализацию;</li>
+                <li>оставлять честные заглушки там, где нет данных — вместо выдумок.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="grid cols-3" style="margin-top: 16px">
+            <div class="card card--yellow" style="padding: 14px 18px">
+              <p style="font-size: 15px"><b>Трудность:</b> CalDAV не обслуживается штатными обработчиками — вынесен отдельный слой.</p>
+            </div>
+            <div class="card card--yellow" style="padding: 14px 18px">
+              <p style="font-size: 15px"><b>Трудность:</b> один диалог — одна заявка, иначе дубликаты при каждом сообщении.</p>
+            </div>
+            <div class="card card--yellow" style="padding: 14px 18px">
+              <p style="font-size: 15px"><b>Трудность:</b> цены без подтверждения нельзя придумывать — только заглушки.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 20. Финал -->
+        <section class="slide final">
+          <p class="kicker" style="color: var(--yellow)">Спасибо за внимание</p>
+          <h2>Документы и материалы практики</h2>
+          <p style="margin-top: 14px; max-width: 60ch">
+            Техническое задание, дневник, отчёт, описание архитектуры, скриншоты и эта
+            презентация собраны в публичном репозитории.
+          </p>
+          <div class="final-grid">
+            <div class="final-card">
+              <b>Код проекта</b>
+              Закрытый репозиторий заказчика, доступ по запросу. В публичном репозитории —
+              документация, скриншоты и презентация.
+            </div>
+            <div class="final-card">
+              <b>Что не вошло</b>
+              Реквизиты и договор с ИП, адрес базы практики, реальные заявки и переписка
+              клиентов — остались вне публикации.
+            </div>
+            <div class="final-card">
+              <b>Контакты</b>
+              Котельникова Екатерина Андреевна<br />
+              4 курс, группа 9/4-РПО-23/1<br />
+              АНО ПОО «Академия ТОП», Санкт-Петербург
+            </div>
+          </div>
+          <p class="marker" style="margin-top: 34px; color: var(--yellow)">
+            практика 21–25 декабря 2026 · 36 часов
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div id="chrome">
+      <div class="hint">← / → — листать · F — на весь экран · P — PDF</div>
+      <div class="chrome-right">
+        <span id="counter">01 / 20</span>
+        <button class="nav-btn" id="prev" title="Назад (←)" aria-label="Предыдущий слайд">‹</button>
+        <button class="nav-btn" id="next" title="Вперёд (→)" aria-label="Следующий слайд">›</button>
+      </div>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const stage = document.getElementById("stage");
+      const counter = document.getElementById("counter");
+      const progress = document.getElementById("progress");
+      let index = 0;
+
+      function fit() {
+        const scale = Math.min(
+          (window.innerWidth - 48) / 1280,
+          (window.innerHeight - 96) / 720,
+        );
+        stage.style.transform = `scale(${scale})`;
+      }
+
+      function show(next) {
+        index = Math.max(0, Math.min(slides.length - 1, next));
+        slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+        counter.textContent =
+          String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+        progress.style.width = ((index + 1) / slides.length) * 100 + "%";
+        const video = slides[index].querySelector("video");
+        if (video) video.pause();
+        if (location.hash !== "#" + (index + 1)) {
+          history.replaceState(null, "", "#" + (index + 1));
+        }
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) {
+          event.preventDefault();
+          show(index + 1);
+        } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(event.key)) {
+          event.preventDefault();
+          show(index - 1);
+        } else if (event.key === "Home") {
+          show(0);
+        } else if (event.key === "End") {
+          show(slides.length - 1);
+        } else if (event.key === "f" || event.key === "F" || event.key === "а" || event.key === "А") {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else document.documentElement.requestFullscreen();
+        } else if (event.key === "p" || event.key === "P" || event.key === "з" || event.key === "З") {
+          window.print();
+        }
+      });
+
+      document.getElementById("prev").addEventListener("click", () => show(index - 1));
+      document.getElementById("next").addEventListener("click", () => show(index + 1));
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("video, a, button, #chrome")) return;
+        show(event.clientX < window.innerWidth * 0.25 ? index - 1 : index + 1);
+      });
+
+      window.addEventListener("resize", fit);
+      window.addEventListener("hashchange", () => {
+        const n = Number(location.hash.replace("#", ""));
+        if (Number.isFinite(n) && n > 0 && n <= slides.length) show(n - 1);
+      });
+
+      fit();
+      show(Math.max(0, Number(location.hash.replace("#", "")) - 1) || 0);
+    </script>
+  </body>
+</html>
