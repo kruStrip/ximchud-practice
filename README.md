@@ -18,7 +18,7 @@
 ## Что в репозитории
 
 ```
-docs/          техническое задание, дневник, отчёт, архитектура и тестирование
+docs/          ТЗ, дневник, отчёт, архитектура, текст выступления
 presentation/  презентация: index.html (20 слайдов), presentation.pdf, demo.mp4
 screenshots/   16 скриншотов сайта и мини-CRM (десктоп и мобильные)
 ```
@@ -29,6 +29,7 @@ screenshots/   16 скриншотов сайта и мини-CRM (дескто�
 | Дневник практики | [`docs/02-dnevnik-praktiki.md`](docs/02-dnevnik-praktiki.md) |
 | Отчёт о практике | [`docs/03-otchet-o-praktike.md`](docs/03-otchet-o-praktike.md) |
 | Архитектура и тестирование | [`docs/04-arhitektura-i-testirovanie.md`](docs/04-arhitektura-i-testirovanie.md) |
+| Текст выступления | [`docs/05-tekst-vystupleniya.md`](docs/05-tekst-vystupleniya.md) |
 | Презентация (HTML) | [`presentation/index.html`](presentation/index.html) |
 | Презентация (PDF) | [`presentation/presentation.pdf`](presentation/presentation.pdf) |
 | Демонстрация (видео) | [`presentation/assets/demo.mp4`](presentation/assets/demo.mp4) |
